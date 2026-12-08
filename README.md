@@ -1,6 +1,14 @@
 
 # CartShare - Group Shopping
 
+## Project Links
+Live Website:
+https://kaif-4.github.io/3698448_MohammadKaifAnsari_CartShare/
+
+GitHub Repository:
+https://github.com/Kaif-4/3698448_MohammadKaifAnsari_CartShare
+
+
 CartShare is a group shopping web application developed as my final project for the Website Design and Development internship at Internship Studio.
 
 The project helps friends or group members maintain a shared shopping cart, track items added by different members, and calculate the total shopping cost.
