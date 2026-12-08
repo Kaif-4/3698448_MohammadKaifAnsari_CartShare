@@ -1,0 +1,157 @@
+body
+{
+    background-color:#eef1f5;
+    font-family: Arial, Helvetica, sans-serif;
+    color:#263238;
+}
+
+#shoppingScreen{
+    background-color:white;
+    max-width:1150px;
+    padding:25px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:30px;
+}
+
+#shoppingScreen h2,
+#shoppingScreen h3,
+#shoppingScreen h4,
+#shoppingScreen h5 {
+    color:#263859;
+
+}
+
+#cartList{
+    margin-top:4px;
+}
+.progress{
+    height: 18px;
+}
+
+button{
+    transition:0.2s ;
+}
+    
+
+
+
+
+.print-only{
+    display: none;
+}
+
+@media print{
+    #welcomeScreen, 
+    #roomScreen,
+    .no-print{
+        display: none !important;
+    }
+
+    #shoppingScreen{
+        display: block !important;
+        position:static !important; 
+    }
+
+    .print-only{
+        display: block !important;
+    }
+
+#cartList button{
+    display: none !important;
+}
+
+body{
+    background-color: white !important;
+    color: black !important;
+}
+
+#shoppingScreen h3,
+#shoppingScreen h4{
+    border-bottom:none !important;
+}
+}
+
+
+@media (max-width:576px){
+    #shoppingScreen{
+        padding:15px;
+        margin-top:15px !important;
+    }
+
+    #shoppingScreen h2{
+        font-size: 23px;
+    }
+    #shoppingScreen h3{
+        font-size: 21px;
+    }
+    #cartList .list-group-item{
+        font-size: 14px;
+    }
+
+    #cartList button{
+        margin-top: 5px;
+}
+}
+
+@media (max-width:320px){
+    #shoppingScreen{
+        padding:10px;
+    }
+
+    #shoppingScreen h2{
+        font-size: 20px;
+    }
+}
+
+
+
+#shoppingScreen h2{
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+#shoppingScreen h3,
+#shoppingScreen h4{
+    font-weight:600;
+    padding-bottom:8px;
+    border-bottom:2px solid #d8e2f0;
+    margin-bottom: 15px;
+}
+
+.product-card .card{
+    border:1px solid #d5dbe3;
+    border-radius: 6px;
+    transition:0.2s;
+}
+
+.product-card .card:hover{
+    border-color:#8ba8d0;
+    box-shadow:0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+#cartList .list-group-item:hover {
+    background-color: #f5f8fc;
+}
+
+.btn {
+    border-radius: 5px;
+}
+
+/* Welcome and room headings */
+#welcomeScreen h1,
+#roomScreen h2{
+    color:#263859;
+    font-weight: 600;
+}
+
+
+.product-img{
+    width:100%;
+    height:190px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    padding:8px;
+    border-bottom:1px solid #eee;
+}
+

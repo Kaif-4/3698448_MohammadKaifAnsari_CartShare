@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartShare - Group Shopping</title>
+
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+    <div class="container mt-5" id="welcomeScreen">
+        <h1 class="text-center"> 🛒 CartShare</h1>
+        <p class="text-center">Shop together with your friends.</p>
+    
+
+    <div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3>Welcome to CartShare</h3>
+
+                <form onsubmit="event.preventDefault(); continueUser();">
+               
+                <label for="username" class="form-label">
+                    Enter your name
+                </label>
+
+               <input type="text" id="username"
+                           class="form-control"
+                           placeholder="Your name">
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                      Continue
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <div class="container mt-5" id="roomScreen" style="display:none;">
+        <h2 class="text-center">CartShare Rooms</h2>
+        <p class="text-center">Create a room or join your friend.</p>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+            <h4>Create a Room</h4>
+            <p>Start a new shopping room.</p>
+
+            <button class="btn btn-primary" onclick="createRoom()">
+                Create Room
+            </button>
+            <p id="createdCode" class="mt-3"></p>
+            <hr>
+            <h4>Join a Room</h4>
+          <form onsubmit="event.preventDefault(); joinRoom();">
+
+             <label for="roomCode" class="form-label">
+                 Enter Room Code
+             </label>
+
+             <input type="text" id="roomCode"
+              class="form-control"
+                 placeholder="Enter room code">
+
+             <button type="submit" class="btn btn-success mt-3">
+              Join Room
+             </button>
+            </form>
+             <p id ="roomMessage" class="mt-3"></p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+<!-- shopping Dashboard -->
+ 
+<div class="container mt-4" id="shoppingScreen" style="display:none;">
+<h2 class="no-print">🛒 CartShare Dashboard</h2>
+<h2 class="print-only">🛒 CartShare Shopping Receipt</h2>
+
+<p class="print-only">Date: <span id="receiptDate"></span></p>
+
+
+    <p>Welcome, <span id="userDisplay"></span></p>
+    <p>Room code: <strong id="roomDisplay"></strong></p>
+
+    <button class="btn btn-outline-primary btn-sm mb-3 no-print"
+    onclick="copyRoomCode()">
+Copy Room Code</button>
+    <hr>
+
+    <h3>Shopping Cart</h3>
+    
+    <form class="row no-print" onsubmit="event.preventDefault(); addItem();">
+        <div class="col-md-4 mb-3">
+            <label for="itemName" class="form-label">Item Name</label>
+            <input type="text" id="itemName" class="form-control"
+            placeholder="Enter item name">
+        </div>
+
+        <div class="col-md-3 mb-3">
+        <label for="itemPrice" class="form-label">Price (₹)</label>
+        <input type="number" id="itemPrice" class="form-control"
+            min="1" placeholder="Price">
+    </div>
+     <div class="col-md-3 mb-3">
+        <label for="itemQty" class="form-label">Quantity</label>
+        <input type="number" id="itemQty" class="form-control"
+         min="1" value="1">
+      </div>
+      <div class="col-md-2 mb-3">
+        <button type="submit" class="btn btn-primary mt-4">
+            Add Item
+        </button>
+      </div>
+    </form>
+
+<h4 class="mt-3">Items in Cart</h4>
+<ul id="cartList" class="list-group"></ul>
+
+<p class="mt-3">Total: ₹<span id="cartTotal">0</span></p>
+<div class="print-only">
+    <h4>Member-wise Summary</h4>
+    <ul id="memberSummary"></ul>
+</div>
+
+<div class="mb-3 no-print">
+    <h5>Free Delivery Progress</h5>
+    <p id="deliveryText">Target: ₹5000</p>
+
+    <div class="progress">
+        <div id="deliveryBar" class="progress-bar"
+        style="width: 0%">0%</div>
+    </div>
+
+    <p class="small mt-1" id="deliveryPercent">0%</p>
+
+</div>
+
+<button class="btn btn-primary mb-3 no-print" onclick="printReceipt()">
+    Print Receipt
+</button>
+
+<div class="no-print mt-3 mb-4">
+    <hr>
+    <h4>Product Catalog</h4>
+    <p>Select a product or add your own item above.</p>
+
+    <label for="categoryFilter" class="form-label">
+        Filter by Category
+    </label>
+
+    <select id="categoryFilter" class="form-select mb-3"
+            onchange="filterProducts()">
+        <option value="all">All Products</option>
+        <option value="grocery">Grocery</option>
+        <option value="stationery">Stationery</option>
+        <option value="personal">Personal Care</option>
+    </select>
+
+    <div class="row" id="productList">
+
+         <div class="col-md-4 mb-3 product-card" data-category="grocery">
+         <div class="card">
+             <img src="assets/milk.jpg" class="card-img-top product-img" alt="Milk">
+          <div class="card-body">
+                <h5>Milk</h5>
+                <p>₹60</p>
+     <button class="btn btn-primary btn-sm"
+        onclick="chooseProduct('Milk', 60)">
+               Select
+                </button>
+             </div>
+     </div>
+     </div>
+
+     <div class="col-md-4 mb-3 product-card" data-category="stationery">
+     <div class="card">
+          <img src="assets/notebook.jpg" class="card-img-top product-img" alt="Notebook">
+          <div class="card-body">
+          <h5>Notebook</h5>
+         <p>₹80</p>
+      <button class="btn btn-primary btn-sm"
+      onclick="chooseProduct('Notebook', 80)">
+       Select
+      </button>
+      </div>
+      </div>
+    </div>
+
+     <div class="col-md-4 mb-3 product-card" data-category="personal">
+     <div class="card">
+         <img src="assets/soap.jpg" class="card-img-top product-img" alt="Soap">
+       <div class="card-body">
+        <h5>Soap</h5>
+
+        <p>₹45</p>
+         <button class="btn btn-primary btn-sm"
+          onclick="chooseProduct('Soap', 45)">
+          Select
+          </button>
+       </div>
+     </div>
+
+    </div>
+</div>
+
+
+ </div>
+
+<div class="no-print">
+    <hr>
+     <h4>Recent Activity</h4>
+    <ul id="activityList" class="list-group"></ul>
+</div>
+</div>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
